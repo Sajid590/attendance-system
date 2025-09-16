@@ -1,0 +1,26 @@
+services:
+  mongo:
+    image: mongo:6
+    container_name: attendance-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./data/mongo:/data/db
+
+  server:
+    build: ./server
+    container_name: attendance-server
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongo
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/attendance
+
+  client:
+    build: ./client
+    container_name: attendance-client
+    ports:
+      - "5173:5173"
+    depends_on:
+      - server
