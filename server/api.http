@@ -1,0 +1,106 @@
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YzlhZjY2YTE0MjI3ODdhODdmOWNlNiIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc1ODA4MzQ4MH0.uX1LTGq0Fcxl56mmupuMZaKOySEb8QZTXpL7fa2iy9U
+@userId = 68c9af66a1422787a87f9ce6
+
+### AUTH ROUTES
+# Login
+POST http://localhost:4000/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password"
+}
+
+---
+
+### EMPLOYEE ROUTES
+
+# Create Employee
+POST http://localhost:4000/employee
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YzlhZjY2YTE0MjI3ODdhODdmOWNlNiIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc1ODA4MzQ4MH0.uX1LTGq0Fcxl56mmupuMZaKOySEb8QZTXpL7fa2iy9U
+
+{
+  "userId": "68c9af66a1422787a87f9ce6",
+  "name": "John Doe",
+  "status": "ACTIVE"
+}
+
+---
+# Get All Employees
+GET http://localhost:4000/employee
+Authorization: Bearer {{token}}
+
+---
+# Get Single Employee
+GET http://localhost:4000/employee/<employeeId>
+
+---
+# Update Employee
+PUT http://localhost:4000/employee/<employeeId>
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "status": "INACTIVE"
+}
+
+---
+# Delete Employee
+DELETE http://localhost:4000/employee/<employeeId>
+
+### SHIFT ROUTES
+
+# Create Shift
+POST http://localhost:4000/shift
+Content-Type: application/json
+
+{
+  "employeeId": "<employeeId>",
+  "day": "2025-09-17",
+  "start": "09:00",
+  "end": "18:00",
+  "graceMin": 10,
+  "breakMin": 60,
+  "breakThresholdMin": 30,
+  "tz": "Asia/Kolkata"
+}
+
+---
+# Get All Shifts
+GET http://localhost:4000/shift
+
+---
+# Get Single Shift
+GET http://localhost:4000/shift/<shiftId>
+
+---
+# Update Shift
+PUT http://localhost:4000/shift/<shiftId>
+Content-Type: application/json
+
+{
+  "start": "10:00",
+  "end": "19:00"
+}
+
+---
+# Delete Shift
+DELETE http://localhost:4000/shift/<shiftId>
+
+### ATTENDANCE ROUTES
+
+# Check In
+POST http://localhost:4000/attendance/check-in
+Authorization: Bearer <token>
+
+---
+# Check Out
+POST http://localhost:4000/attendance/check-out
+Authorization: Bearer <token>
+
+---
+# Get Attendance Summary
+GET http://localhost:4000/attendance/<employeeId>/<day>/summary
+Authorization: Bearer <token>
+

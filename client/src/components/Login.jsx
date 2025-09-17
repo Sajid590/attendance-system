@@ -11,7 +11,11 @@ const Login = () => {
     try {
       const res = await axios.post('http://localhost:4000/auth/login', { email, password });
       localStorage.setItem('token', res.data.token);
-      window.location = '/';
+      localStorage.setItem('role', res.data.role);
+      localStorage.setItem('email', res.data.email);
+      localStorage.setItem('employeeId', res.data.id);
+      setError('');
+      window.location = '/dashboard';
     } catch (err) {
       setError('Invalid credentials');
     }

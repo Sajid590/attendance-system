@@ -9,7 +9,7 @@ router.post('/login', async (req, res) => {
   if (!user || !await bcrypt.compare(password, user.passwordHash))
     return res.status(401).send("Invalid credentials");
   const token = jwt.sign({ id: user._id, role: user.role }, "secret");
-  res.json({ token, role: user.role });
+  res.json({ token, role: user.role, email: user.email, id: user._id });
 });
 
 module.exports = router;
